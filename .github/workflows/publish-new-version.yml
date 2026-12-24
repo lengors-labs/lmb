@@ -1,0 +1,55 @@
+---
+name: Publish new version
+
+on:
+  push:
+    branches:
+      - main
+      - rc
+
+jobs:
+  publish-new-version:
+    name: Publish new version
+    runs-on: ubuntu-latest
+    environment: publisher
+    outputs:
+      new_release_published: ${{ steps.semantic-release.outputs.new_release_published }}
+      new_release_version: ${{ steps.semantic-release.outputs.new_release_version }}
+    steps:
+      - name: Create GitHub app token
+        uses: actions/create-github-app-token@v1
+        id: app-token
+        with:
+          app-id: ${{ secrets.GH_APP_ID }}
+          private-key: ${{ secrets.GH_PRIVATE_KEY }}
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        id: checkout
+        with:
+          fetch-depth: 0
+          token: ${{ steps.app-token.outputs.token }}
+          persist-credentials: false
+
+      # Never supply GIT_AUTHOR_* or GIT_COMMITTER_*: the API-side commit plugin
+      # must let the App token imply the identity for GitHub to sign the commit.
+      # This generic template remains tag-only; language templates opt into commits.
+      - name: Publish version
+        uses: cycjimmy/semantic-release-action@v4
+        id: semantic-release
+        with:
+          # semantic-release bundles none of these, so they are installed here.
+          extra_plugins: |
+            semantic-release-gitmoji
+        env:
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+
+      # semantic-release authenticates its push with the App token, which can leave
+      # that credential in the checkout's Git metadata despite checkout's
+      # persist-credentials: false. Scrub it even if publishing fails.
+      - name: Remove the token from the checkout
+        if: always() && steps.checkout.outcome == 'success'
+        env:
+          TOKEN: ${{ steps.app-token.outputs.token }}
+        shell: bash
+        run: bash .github/scripts/remove-checkout-token.sh
