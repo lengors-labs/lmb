@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lmb"
+# Placeholder only: releases are cut from git tags, not from this file.
+version = "0.0.0"
+description = "CLI for packaging custom or forked llama.cpp builds as LM Studio Engine Protocol runtimes."
+readme = "README.md"
+license = "Unlicense"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+lmb = "lmstudio_backend.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
