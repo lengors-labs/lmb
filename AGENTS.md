@@ -4,7 +4,9 @@
 
 `lmb` is a generic, cross-platform CLI for packaging custom or forked llama.cpp
 builds as LM Studio Engine Protocol runtimes. It is packager-only — it does not
-launch runtimes or act as a proxy.
+launch runtimes or act as a proxy. The CLI uses the subcommand interface
+`lmb doctor|list|package|verify|remove`; the flag-style `lmb.py` examples in the
+plans are illustrative.
 
 The project targets Python 3.10+, with a stdlib-only runtime and `pytest` tests.
 The Python package scaffold and project scripts are being delivered under the
