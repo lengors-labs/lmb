@@ -2,22 +2,19 @@
 
 ## Project
 
-Generic, language-agnostic starting point for new repositories in the `lengors-labs`
-organization. It carries the repository-level content that `lengors-labs/.github`
-cannot supply — code owners, license, README, these instructions and the release
-pipeline — and is consumed through GitHub's "Use this template" feature rather than
-by branching.
+`lmb` is a generic, cross-platform CLI for packaging custom or forked llama.cpp
+builds as LM Studio Engine Protocol runtimes. It is packager-only — it does not
+launch runtimes or act as a proxy.
 
-No package manager or build system. Changes are Markdown, YAML and one JavaScript
-configuration file for semantic-release. Run the dependency-free workflow regression
-tests with `bash .github/tests/test-remove-checkout-token.sh`. Also verify changes by
-reviewing the rendered Markdown and by parsing the YAML and JavaScript for syntax
-errors (`node --check .releaserc.js`), and, when references are touched, by following
-the linked paths in the `lengors-labs` organization.
+The project targets Python 3.10+, with a stdlib-only runtime and `pytest` tests.
+The Python package scaffold and project scripts are being delivered under the
+Version 1.0.0 milestone, so do not assume they exist yet.
 
-Note: every generated repository starts from this content, so treat edits here as
-changes to the baseline of all future projects. Keep files generic — nothing specific
-to a language, framework or program type belongs in this repository.
+Run the dependency-free workflow regression tests with
+`bash .github/tests/test-remove-checkout-token.sh`. Also verify changes by reviewing
+the rendered Markdown and by parsing the YAML and JavaScript for syntax errors
+(`node --check .releaserc.js`), and, when references are touched, by following the
+linked paths in the `lengors-labs` organization.
 
 ## Branching and worktree setup
 
